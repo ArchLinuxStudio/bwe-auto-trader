@@ -40,15 +40,15 @@ Current workaround: Do not retry, switch credentials to clear state, edit the jo
 
 Next direction: Implement the collection-only, recovery-stream portion of the accepted model in `TODO.md`. Negative evidence must remain diagnostic and locked unless `DECISIONS.md` is later updated with an authoritative consistency bound and a durable certificate/tombstone implementation.
 
-## No real private-service end-to-end verification
+## Saved-configuration restoration and OKX lifecycle lack real integration verification
 
-Symptoms: All automated tests use mocks/injected transports. Windows build/cold-start verification proves packaging and process startup, not Telegram delivery, ChatGPT account behavior, OKX private connectivity, saved-configuration restoration against real services, or an OKX real order lifecycle.
+Symptoms: All automated tests use mocks/injected transports. Windows build/cold-start verification proves packaging and process startup, not saved-configuration restoration against real Telegram/ChatGPT/OKX services, OKX private connectivity, or a real order lifecycle. Telegram latency/reconnect and ChatGPT quota-specific gaps are tracked in the dedicated sections above.
 
-Impact: The first real approximately 10 USDT order and close may expose integration behavior not represented by mocks.
+Impact: Saved-configuration behavior may differ under real authenticated services, and the first real approximately 10 USDT order/close may expose separate exchange integration behavior not represented by mocks. These are different authorization scopes.
 
-Current workaround: Only perform a user-authorized, dedicated-sub-account, minimal-fund, actively supervised test while the official OKX client is open. Never use a real private call as an unattended smoke test.
+Current workaround: Verify startup restoration only in a separately authorized private-service task that remains unarmed and cannot place an order. A real order lifecycle requires another explicit current-task authorization, a dedicated sub-account, minimal expendable funds, active supervision, and the official OKX client open. Authorization for one check never authorizes the other, and neither may be used as an unattended smoke test.
 
-Next direction: Follow the corresponding private-service P1 item in `TODO.md` and record only non-sensitive results.
+Next direction: Follow the separate startup-restoration and real-order P1 items in `TODO.md`; record only non-sensitive results and keep their permissions distinct.
 
 ## Not suitable for unattended operation
 
@@ -70,7 +70,7 @@ Impact: A non-Windows dependency check/package may fail closed because no unique
 
 Current workaround: Treat macOS/Linux as source/build intent only.
 
-Next direction: Build each target on a native runner and complete the target-specific compliance profile described in `TODO.md`.
+Next direction: Only if the user requests publication for a macOS/Linux target, follow the scope-dependent native-runner and compliance-profile item in `TODO.md`.
 
 ## OKX disconnect UI can understate retained exposure uncertainty
 
@@ -100,11 +100,11 @@ Symptoms: Windows reports the application and installer as `NotSigned`; SmartScr
 
 Current state: `v0.1.9` and the published `v0.1.10` Windows artifacts use the custom BWE application icon. The `v0.1.10` application EXE and NSIS installer remain `NotSigned`. The historical `v0.1.8` assets remain immutable and retain the default Electron icon.
 
-Impact: The custom icon improves application identity, but the package still has lower installation trust until publisher signing is configured.
+Impact: The custom icon improves application identity, but the package retains lower installation trust unless trusted publisher signing is explicitly revisited and configured later.
 
 Current workaround: Verify the release SHA-256 values in `CURRENT_STATE.md`/`SHA256SUMS.txt` and communicate the warning accurately.
 
-Next direction: Add project publisher signing before treating distribution as polished.
+Next direction: No signing work is active. Revisit only after a new explicit user request, following the deferred-signing decision in `DECISIONS.md`; do not substitute a self-signed certificate or change the project license merely to qualify for a signing service.
 
 ## Selected system notifications need packaged Windows verification
 
@@ -114,7 +114,7 @@ Impact: The in-application signal timeline and notification history remain autho
 
 Current workaround: Keep desktop notifications enabled when desired, but verify all trading state in the application and OKX. The four system notification bodies intentionally omit channel and trade details.
 
-Next direction: Test the reviewed `v0.1.10` NSIS and Portable packages separately while hidden to tray, including click restoration, one-per-outage reconnect behavior, disabled-notification suppression, and an injected order-start event that makes no private-service call.
+Next direction: Follow the prerequisite in `TODO.md`. Naturally triggered events in the exact immutable `v0.1.10` packages require their own private-service and, for order start, real-order authorization. A no-order all-four-event check instead requires a separately reviewed QA-only NSIS/Portable build whose test trigger cannot ship or mutate; do not report that QA build as the exact public `v0.1.10` artifact.
 
 ## Telegram and content support is intentionally narrow
 
@@ -160,6 +160,7 @@ Current solution: Keep visible compliance files at the application/ZIP root via 
 Symptoms and reproducibility:
 
 - International downloads may fail with `unable to verify the first certificate` on this machine.
+- The first `v0.1.10` electron-builder download attempt timed out with `ETIMEDOUT`; the same package completed after applying the process-local CA/proxy environment below.
 - Electron cache relocation has intermittently failed with `rename EPERM`.
 
 Already tried: Repeating the same network/cache operation without changing the process environment was not reliable. Global proxy changes are unnecessary and undesirable.

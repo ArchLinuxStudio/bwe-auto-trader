@@ -61,16 +61,6 @@ No known P0 for the current approximately 10 USDT, actively supervised, dedicate
     - The recovery-only client cannot call any POST, mutate, arm, or silently become a full trading connection. Exact terminal resolution after recovery-only mode disconnects/notifies and still requires the explicit full connection and arm flows.
     - The existing repeated cross-client not-found and position-effect-only tests remain locked.
 
-- [ ] Add native runtime-license profiles and validate macOS/Linux packages.
-  - Targets:
-    - macOS x64/arm64 DMG.
-    - Linux x64 and arm64 AppImage/deb as currently configured.
-  - Done when for each claimed target:
-    - `licenses/third-party-manifest.json` has an exact reviewed Electron/runtime profile and evidence hashes.
-    - Dependency gate, build, native afterPack, archive/install, secure storage, proxy, Codex binary, UI, isolated cold start, native tray lifecycle, and tray-unavailable close-to-exit fallback pass on a native runner.
-    - Platform signing/notarization status is stated accurately.
-    - `README.md` and `docs/CURRENT_STATE.md` are updated without extrapolating Windows results.
-
 ## P2 — Product and operational improvements
 
 - [ ] Display unresolved-operation provenance from the durable mutation journal.
@@ -84,10 +74,8 @@ No known P0 for the current approximately 10 USDT, actively supervised, dedicate
 - [ ] Explain live-lock revocation when saving identical OKX credentials.
   - Done when the user receives a clear reason that lifecycle reservation revoked authorization even though the account identity did not change.
 
-- [ ] Configure application publisher signing.
-  - Done when Windows installer/application publisher signatures verify and the documented macOS targets have Developer ID signing/notarization when published.
-
 - [ ] Verify selected system notifications in packaged Windows distributions.
+  - Dependency: There is no packaged QA-only trigger for the order-start transition. Before claiming all four transitions without a separately authorized real order, design a reviewed test-only injection path that cannot ship in production, call an OKX mutation, or grant renderer notification/trading authority. Do not use a renderer IPC shortcut to bypass the main-process lifecycle events.
   - Scope: Test the installed NSIS application and Portable ZIP separately because Windows notification identity and shortcut registration can differ.
   - Done when channel receipt, one-per-outage Telegram reconnect, AI-analysis start, and order-submission start each produce one neutral OS notification while the window is hidden; clicking it restores the same window; disabling desktop notifications suppresses all four; ordinary in-app notices do not become global; and notification failure never changes signal or order state.
   - Safety: Use injected/no-private-service events for the order path unless a separate task explicitly authorizes a real minimal-fund order. Do not treat toast visibility as execution evidence.
@@ -95,15 +83,16 @@ No known P0 for the current approximately 10 USDT, actively supervised, dedicate
 - [ ] Add an explicit, redacted log export and reconciliation report.
   - Done when exported diagnostics exclude all configured secret/session/token fields and give the user enough `clOrdId`/route/lifecycle context to investigate an unknown order.
 
-- [ ] Expand Telegram login prompts only when a real account requires them.
-  - Scope: Email-code or CAPTCHA flows are not currently supported.
-  - Done when the flow is reproduced safely, implemented without bypassing Telegram security, and covered by injected tests.
-
 - [ ] Build a deterministic end-to-end harness around injected Telegram, AI, OKX REST, and private WS transports.
   - Done when crash/reconnect/late-fill/malformed-ACK timelines can be replayed without real services and assert zero duplicate mutations.
 
 ## Scope-dependent — Do not start without a new user requirement
 
+- [ ] If the user requests macOS or Linux publication, add native runtime-license profiles and validate each claimed target on a native runner.
+  - Targets: macOS x64/arm64 DMG; Linux x64/arm64 AppImage/deb as currently configured.
+  - Done when each target has an exact reviewed runtime manifest/evidence, dependency/build/afterPack gates, archive/install, secure-storage, proxy, Codex binary, UI, isolated cold start, tray lifecycle/fallback, accurate signing status, and platform-specific README/current-state evidence.
+- [ ] If the user explicitly reopens publisher trust, choose and validate a real code-signing path under the deferred-signing decision in `DECISIONS.md`. Do not change the project license solely for signing eligibility, use a self-signed release workaround, or store signing keys in the repository.
+- [ ] If a real Telegram account requires email-code or CAPTCHA login, reproduce the official flow safely and expand prompts without bypassing Telegram security; cover the new flow with injected tests.
 - [ ] If the user requests unattended operation or materially larger funds, design stop loss, take profit, maximum holding time, and exit-risk behavior as a separate safety project.
 - [ ] If the user requests images, links, web pages, or attachments, design provenance and content extraction before adding them to the classifier.
 - [ ] If the user requests operating-system login autostart, a headless background service, or unattended operation beyond the accepted hide-to-tray behavior, redesign lifecycle, secure login availability, recovery, and user-visible risk controls first. This is separate from restoring saved connections after the user opens the application.

@@ -1,150 +1,102 @@
 # Current State
 
-Checkpoint date: 2026-08-28, Asia/Shanghai.
+Release and verification date: 2026-08-28, Asia/Shanghai. Handoff finalized on 2026-12-13.
 
 ## Current Objective
 
-Windows x64 `v0.1.10` is published with the completed selective-system-notification and saved-configuration startup-restoration work. Preserve the immutable `v0.1.8`/`v0.1.9`/`v0.1.10` identities, every fail-closed trading invariant, and the rule that future private Telegram, ChatGPT, or OKX verification requires separate explicit authorization.
+No product implementation is active. Windows x64 `v0.1.10` is published; the next Thread should preserve that immutable release baseline and begin only a new explicit user requirement or an authorized item from `docs/TODO.md`.
 
 ## Current Status
 
-- Version: `0.1.10`, published Windows x64 release.
-- Branch: `main`.
-- The selective system notifications, saved-config startup restoration, `0.1.10` identity, tests, release gates, Windows packaging, artifact review, isolated no-config cold start, commit/tag push, five-asset verification, and public GitHub publication are complete.
-- Published release: [`v0.1.10`](https://github.com/ArchLinuxStudio/bwe-auto-trader/releases/tag/v0.1.10), published 2026-08-28 19:12:54 Asia/Shanghai.
-- Release commit: `e542641b96f6df603ff4be0df48312b0243388e6`.
-- Annotated tag object: `eb42a5188d1e75c7d89c7f652008f4bcde55b2c3`; its peeled commit is the release commit above.
-- At publication, local `main`, remote-tracking `origin/main`, remote `refs/heads/main`, and peeled `v0.1.10` were aligned at the release commit. This post-release documentation checkpoint is intentionally the first commit after the tag.
-- GitHub Release `378431652` contains exactly the five reviewed assets in the verification table below. GitHub's remote SHA-256 digest and byte size for every asset match the local facts.
-- Read-only extraction from the unpacked application, final Portable ZIP application, and NSIS installer confirms all three expose the same custom `build/icon.svg`-derived icon.
-- The release retains an existing manual arm only as suspended same-monitor intent across a recoverable Telegram network outage. It keeps retrying, restores readiness only after bounded connection/catch-up/authorization verification, and resumes authorization solely for later new live messages. Startup/recovery messages remain non-trading and pre-recovery tokens remain invalid.
-- Telegram status/error/message callbacks are bound to their owning monitor identity. A stopped monitor cannot overwrite, lock, or resume a replacement generation, and a successful recovery publishes `connected` only after `liveTradingReadiness.ready` is true. Recovery uses direct `updates.getState` error classification, so only explicit auth-key/session loss is fatal while auth-probe network failures continue retrying. Errored/stopped monitors are retired before saved-config reconnect.
-- Explicit `UnauthorizedError`/`AuthKeyError` is normalized to fatal authorization loss from any recovery stage, including connect and catch-up before the final authorization probe.
-- The renderer displays `实盘重连中` while the retained arm is suspended instead of claiming that signals can currently submit orders.
-- The published `v0.1.9` Windows package, artifact inspection, checksums, isolated cold start, release commit, annotated tag, atomic push, five-asset upload, remote digest verification, and public publication passed.
-- Codex made no real Telegram, ChatGPT, or OKX private call and placed no real order during this release work.
-- Ordinary `NotificationItem` history/toasts are now separated from native OS notifications. Only the four explicitly requested transitions use the system channel, and clicking a delivered notification requests the existing guarded window-restoration path.
-- Channel receipt is notified once when a unique message record first becomes visible; recovered observation and later canonical processing share that record. AI and order notifications occur only after `analyzing` and `submitting` are successfully published. Confirmed Telegram `reconnecting` is notified once per outage episode regardless of whether live trading was armed.
-- System-notification bodies are neutral and expose no channel text, channel name, message ID, symbol, direction, notional, client/order ID, credential, or session data. Synchronous throws and asynchronous rejections from the notification backend are isolated from monitoring, AI, authorization, and order flow.
-- The startup path runs only after normal application initialization, attempts each saved service independently, and reserves automatic monitoring for the case where all three configuration markers and all three connected states are present. It never restores `liveArmed`.
-- Telegram startup and renderer calls share a main-process connection single-flight with lifecycle ownership. The saved ChatGPT flag is persisted only as a restoration hint; authenticated account/read state and model readiness from the live Codex app-server remain authoritative. A manual connect/login, credentials or settings change, disconnect, monitoring action, emergency stop, or shutdown cancels the one-time automatic-monitoring intent, and a replaced ChatGPT startup service cannot overwrite the manual successor.
+- Version: `0.1.10`.
+- Release source: commit `e542641b96f6df603ff4be0df48312b0243388e6`, annotated tag object `eb42a5188d1e75c7d89c7f652008f4bcde55b2c3`, peeled tag `v0.1.10` at the release source.
+- Public release: [`v0.1.10`](https://github.com/ArchLinuxStudio/bwe-auto-trader/releases/tag/v0.1.10), GitHub Release `378431652`, published 2026-08-28 19:12:54 Asia/Shanghai with exactly five verified assets.
+- The latest release includes selective native system notifications, saved-configuration startup restoration, the existing fail-closed Telegram reconnect path, and the custom application icon.
+- There is no known P0 blocker for the accepted approximately 10 USDT, actively supervised, dedicated-sub-account scope.
+- Codex did not access a real Telegram, ChatGPT, or OKX private service or place a real order during the `v0.1.10` implementation, release, or this handoff.
 
 ## Completed
 
-- Committed `e542641b96f6df603ff4be0df48312b0243388e6` as `Release v0.1.10`, created annotated tag object `eb42a5188d1e75c7d89c7f652008f4bcde55b2c3`, atomically pushed source and tag, verified the draft's exact five remote assets and notes, and published GitHub Release `378431652` as the latest release.
-- Completed the post-version-bump `v0.1.10` release gates and Windows x64 packaging. The final NSIS/Portable artifacts passed dependency, typecheck, focused/full test, build, audit, afterPack, content/version/signature, checksum, ASAR parity, and fresh-user-data cold-start checks without accessing a private service or placing an order.
-- Implemented and locally verified saved-configuration startup restoration. Telegram, ChatGPT, and OKX attempts are isolated; monitoring starts only after all three initially configured services complete connection; startup and recovered messages remain non-trading; no path restores `liveArmed`; and user/shutdown lifecycle actions prevent late automatic monitoring.
-- Added main-process Telegram connection single-flight and late-owner cleanup across startup, renderer connect, disconnect, and shutdown. Added startup-specific ChatGPT account/warm-up validation without opening a login URL, manual-login takeover isolation, and unchanged fail-closed OKX connection/journal recovery reuse.
-- Implemented and locally verified selective system notifications for unique channel receipt, AI-analysis start, one-per-outage Telegram reconnect entry, and order-submission start. Ordinary notices remain in-app, OS-visible text is neutral, click requests guarded window restoration, and delivery failure is non-authoritative.
-- Published exactly five reviewed `v0.1.8` GitHub Release assets: the Windows x64 Setup and Portable packages, `LICENSE`, `SHA256SUMS.txt`, and `THIRD_PARTY_NOTICES.txt`.
-- Added a five-second, four-second-bounded target-channel Telegram cursor probe. A missed-push recovery is immediately visible, enters canonical FIFO processing, and is permanently non-trading.
-- Added main-process tray ownership, close-to-hide, single-instance restore, minimized-window restore, explicit orderly quit, and a close-to-exit fallback when no usable tray exists.
-- Added authenticated ChatGPT rate-limit polling every 60 seconds with immediate rolling-notification updates, a shared 10-second-bounded single-flight read, last-trusted-value preservation, logout/close isolation, and remaining-percentage UI semantics.
-- Hardened the mutation journal and OKX read evidence: immutable committed expiry, non-regressing lifecycle, strict order/pending/position validation, scoped identity checks, exact decimal non-zero handling, and fail-closed malformed/incomplete evidence.
-- Accepted the cross-client evidence-certificate design while deliberately leaving automatic negative-evidence release disabled because no authoritative OKX visibility bound is known.
-- Completed source checks, Windows packaging, artifact inspection, isolated cold start, packaged close/hide/restore smoke checks, checksums, commit, annotated tag, atomic source/tag push, asset verification, and public release publication from the same `0.1.8` source state.
-- Completed a fresh-user-data Explorer UI Automation check against the exact 103-file extraction of the published Portable ZIP on Windows 11 build 26200. Explorer exposed an on-screen BWE notification-area control; its invoke action and the native “显示主窗口” menu item restored the same PID and HWND. Within 546 ms after invoking native “退出 BWE Auto Trader”, all four observed packaged Electron processes no longer existed, and a fresh UI Automation query found no BWE notification-area control. The isolated audit contained only `application_started`/`application_stopped`, with live trading unarmed and zero unresolved mutations. No separate human visual/screenshot confirmation was performed.
-- Replaced the packaging fallback icon with an original dark/emerald signal-bolt asset that remains legible at 16, 32, 64, and 1024 px and matches the existing tray motif. The generated Windows ICO contains 16, 24, 32, 48, 64, 128, and 256 px 32-bit entries; the application and installer extracted-icon PNGs were byte-identical.
-- Implemented same-monitor Telegram network recovery continuity without weakening the trading boundary: repeated reconnect failures remain in the health-cycle retry loop; readiness and message authorization stay closed during recovery; the old recovery revision permanently invalidates in-flight tokens; recovered messages never trade; and only post-verification new live ingress can use the retained process-local arm.
-- Added monitor-identity guards for Telegram callbacks and late connect/disconnect completion, saved-config replacement of errored/stopped monitors, plus an explicit suspended/resumed audit and notification path.
-- Added injected regressions for two failed reconnect attempts followed by success, a direct authorization-RPC network failure followed by retry, explicit `UnauthorizedError` becoming fatal without retry, readiness-backed `connected`, errored-monitor replacement, stale-monitor callback isolation, recovery-time authorization suspension, old-token rejection, and new post-recovery authorization.
-- Added a release-blocking regression for explicit authorization loss during catch-up, ensuring every recovery phase enters fatal state rather than retrying a revoked session indefinitely.
-- Bumped all application/runtime/NOTICE/manifest version identities to `0.1.9`, generated a clean Windows x64 NSIS and Portable package from the final source, and verified the exact five intended public assets.
-- Committed `36bdbbece160255cdb82537d173f8739afb8c37a` as `Release v0.1.9`, created annotated tag object `765f0eb375f190b17de33e10cdb8f5beb86a0e93`, atomically pushed source and tag, verified the draft's five remote assets, and published the final GitHub Release.
+- Added native OS notifications only for unique channel receipt, confirmed Telegram reconnect entry, AI-analysis start, and order-operation start. Bodies are privacy-neutral, delivery is best-effort, and click uses the existing guarded window-restoration path.
+- Added independent startup restoration attempts for saved Telegram, ChatGPT, and OKX configuration. Monitoring starts automatically only if all three markers existed and all three services fully connect; startup never restores or creates live authorization.
+- Added Telegram connection single-flight/lifecycle ownership, non-interactive ChatGPT session restoration, manual-login takeover isolation, and reuse of the existing fail-closed OKX journal/recovery path.
+- Preserved same-monitor Telegram automatic reconnect: readiness closes during recovery, old message tokens remain invalid, recovered messages never trade, and only later new live ingress may use a retained process-local arm after full verification.
+- Bumped every application/runtime/NOTICE identity to `0.1.10`, passed the release gates, built and inspected Windows x64 NSIS/Portable artifacts, atomically pushed the release commit/tag, verified the draft assets, and published the release.
+- Refreshed the persistent handoff documents. Stable behavior belongs in `ARCHITECTURE.md`, rationale and rejected directions in `DECISIONS.md`, unfinished work in `TODO.md`, and active limitations/workarounds in `KNOWN_ISSUES.md`.
 
 ## In Progress
 
-No `v0.1.10` release work remains. The release commit, annotated tag, five public assets, and GitHub Release are immutable. Real authenticated startup restoration, native toast/click observation, and any real order remain separate unfinished work with their own authorization and safety gates in `docs/TODO.md`.
+None. The release and documentation handoff are complete.
 
 ## Relevant Files
 
 | Path | Current responsibility |
 |---|---|
-| `AGENTS.md` | Persistent Agent entry point, safety rules, reading order, and standard commands |
-| `docs/INDEX.md` | Documentation map and authority table |
-| `docs/ARCHITECTURE.md` | Stable process, module, data-flow, and fail-closed boundaries |
-| `docs/DECISIONS.md` | Accepted constraints and rejected alternatives |
-| `docs/TODO.md` | Unfinished executable work and completion criteria |
-| `docs/KNOWN_ISSUES.md` | Current limitations, prior failed approaches, and workarounds |
-| `build/icon.svg` | Reviewable application-icon master used for platform package conversion |
-| `package.json` | Electron-builder identity, icon, target, and artifact configuration |
-| `src/main/index.ts` | Electron startup, tray ownership, native notification delivery/click restoration, window restoration, and shutdown wiring |
-| `src/main/window-tray.ts` | Close/reveal/menu helpers and repeated-quit-safe shutdown coordination |
-| `src/main/services/telegram.ts` | Live delivery, target cursor probes, bounded atomic recovery, and no-token recovered previews |
-| `src/main/services/chatgpt.ts` | Codex protocol, classifier lifecycle, quota notifications, and periodic complete reads |
-| `src/main/services/settings-store.ts` | Public settings persistence, including the non-authoritative ChatGPT startup-attempt hint |
-| `src/main/services/mutation-journal.ts` | Strict durable mutation state and identity/evidence persistence |
-| `src/main/services/okx.ts` | OKX request validation and final mutation-transmission boundary |
-| `src/main/app-controller.ts` | Main-process authority for services, journal recovery, credentials, notification routing, and trading gates |
-| `src/main/services/signal-coordinator.ts` | Signal timeline, selected system-notification transitions, AI/order gates, recovery isolation, and pending-order interlocks |
-| `src/renderer/src/App.tsx` | Timeline/status UI, reconnect-suspension presentation, and dynamic remaining-quota presentation |
-| `src/renderer/src/styles.css` | Renderer visual states, including the amber suspended-live indicator |
-| `tests/telegram-monitor.test.ts` | Telegram latency-recovery, ordering, timeout, and generation-isolation coverage |
-| `tests/unit/app-controller-okx-route.test.ts` | Controller capability, service-lifecycle, stale-monitor, and final-authorization coverage |
-| `tests/unit/chatgpt.test.ts` | Quota parsing, cadence, timeout, single-flight, logout, and close coverage |
-| `tests/unit/window-tray.test.ts` | Close-to-hide, fallback, restore/menu, and shutdown-gate coverage |
-| `tests/unit/app-controller-notifications.test.ts` | Program/system notification separation, setting suppression, reconnect deduplication, and delivery-failure isolation |
-| `tests/unit/app-controller-startup.test.ts` | Saved-config selection, three-service monitoring gate, service-failure isolation, stale ChatGPT hint, manual takeover, Telegram single-flight/cancellation, shutdown, and permanent startup lock coverage |
-| `tests/unit/okx.test.ts` | Transmission boundary and strict exchange-evidence validation coverage |
-| `tests/unit/mutation-journal.test.ts` | Durable lifecycle, identity, expiry, serialization, and redaction coverage |
+| `AGENTS.md` | Persistent Agent entry point, safety rules, reading order, verification commands, and commit/push authority boundary |
+| `docs/INDEX.md` | Documentation routing and unique authority map |
+| `docs/ARCHITECTURE.md` | Stable process model, startup/recovery flows, notification channel, order flow, and safety invariants |
+| `docs/DECISIONS.md` | Accepted constraints and rejected alternatives, including startup restoration, system notifications, recovery, signing deferral, and trading boundaries |
+| `docs/TODO.md` | Only unfinished executable or explicitly scope-dependent work |
+| `docs/KNOWN_ISSUES.md` | Current integration gaps, limitations, failed approaches, and active workarounds |
+| `src/main/index.ts` | Electron startup order, native `Notification` delivery/click behavior, tray/window restoration, and shutdown wiring |
+| `src/main/app-controller.ts` | Main-process service lifecycle, startup restoration, Telegram connection ownership, reconnect notification latch, and trading authority |
+| `src/main/services/settings-store.ts` | Public saved-configuration markers; ChatGPT marker is a non-authoritative restoration hint |
+| `src/main/services/signal-coordinator.ts` | Signal records and the received/analyzing/submitting system-notification transitions |
+| `src/main/services/telegram.ts` | Target cursor probes, bounded atomic catch-up, readiness, reconnect classification, and message-time authorization capture |
+| `src/main/services/chatgpt.ts` | Codex app-server authentication/readiness, classifier lifecycle, and rate-limit polling |
+| `src/main/services/okx.ts` | Strict exchange validation and final guarded mutation transmission |
+| `src/main/services/mutation-journal.ts` | Durable non-replayable mutation identity and recovery evidence |
+| `tests/unit/app-controller-startup.test.ts` | Startup selection, independent failures, monitoring gate, ChatGPT takeover, startup/Telegram single-flight, cancellation, and shutdown isolation |
+| `tests/unit/app-controller-notifications.test.ts` | Notification selection, privacy, settings suppression, reconnect deduplication, obsolete-monitor isolation, and failure isolation |
+| `tests/unit/signal-coordinator.test.ts` | Signal-stage notification timing/deduplication and trading-boundary regressions |
 
 ## Current Implementation
 
-- The Electron renderer uses the frozen preload API; `AppController` in the main process remains the authority for credentials, service lifecycles, live capabilities, positions, close operations, and durable mutation evidence. Renderer state is never a trading security boundary.
-- The current working tree adds a one-time startup restoration task after Electron window/IPC/tray initialization. Telegram, ChatGPT, and OKX attempts are selected from saved configuration markers and run independently. Automatic monitoring is allowed only when all three markers existed and all three services end connected; a user lifecycle action or shutdown cancels the one-time monitoring intent. Focused controller/Telegram/ChatGPT regressions and all standard repository gates pass with injected transports.
-- Telegram connect is owned by one main-process task across startup and renderer callers; disconnect/shutdown or a newer lifecycle revision prevents a late monitor from becoming current. The ChatGPT persisted marker only requests restoration, while app-server authentication, account/read state, and warm-up decide the actual connection. Startup failures produce non-sensitive guidance without cancelling other service attempts.
-- Telegram live callbacks publish immediately. Independently, a five-second target-channel cursor probe has a four-second RPC deadline. A newer cursor closes readiness and exposes a sticky recovered/no-token preview before complete atomic catch-up; recovered messages can run AI but can never order. Confirmed network loss publishes `reconnecting` and repeats bounded recovery on later health cycles. The same in-memory arm remains suspended, not recreated; recovery emits readiness-backed `connected` after full verification, and only later fresh live ingress can regain authorization.
-- While ChatGPT is authenticated, rolling quota notifications update immediately and one recursive timer performs a complete rate-limit read every 60 seconds. All triggers share one 10-second-bounded request. Failure preserves the latest trusted value; logout/close cancel future scheduling and isolate late results; recovery never re-arms live trading.
-- With a usable native tray, title-bar close hides the existing window. Tray activation/show, second-instance activation, and platform activation share one guarded restore-or-create path. Explicit quit disables restoration, removes IPC/tray state, waits for startup, disposes the controller once, and then permits final Electron quit. Without a usable tray, Windows/Linux retain normal close-to-exit behavior.
-- `AppController` keeps ordinary notices in the renderer/history and sends only the four selected lifecycle transitions to Electron's main-process `Notification` API. Duplicate/recovered message handling reuses the signal key, reconnect notifications use an outage-episode latch, the desktop-notification setting gates delivery, and a notification click uses the same restore-or-create path as the tray.
-- Electron-builder uses `build/icon.svg` as the explicit application icon and converts it to each target's native format. The icon source is unchanged from `v0.1.9`; read-only 32 px associated-icon extraction from the `v0.1.10` unpacked application, final Portable ZIP application, and NSIS installer produced the same SHA-256. Installer-created shortcuts inherit the application icon, while the existing runtime tray image and lifecycle code are unchanged.
-- Every OKX mutation crosses the durable `prepared` then immutable `transmitting` journal boundary before the final guarded POST. ACK, private-stream, and read-only evidence are serialized by the controller. Unknown results are never retried, and replacement-client absence evidence cannot clear an unresolved mutation.
+- `AppController` in the Electron main process is the authority for connections, credentials, capabilities, recovery, positions, close operations, and durable mutation evidence. Renderer state and disabled buttons are not security controls.
+- `src/main/index.ts` finishes controller initialization, IPC, the main window, and tray before calling `restoreConfiguredServices()`. Each saved service is attempted independently. All three initial markers plus all three final `connected` states are required for automatic monitoring.
+- ChatGPT startup restoration is non-interactive and never opens a login URL. The persisted flag only requests an attempt; the live Codex app-server account, bounded reads, and warm-up are authoritative. Manual login can replace a startup-owned service, and late startup results cannot reclaim ownership.
+- Ordinary notices remain in application history. The four selected system events flow from controller/coordinator callbacks to Electron's main-process `Notification`; the desktop-notification setting gates only that channel. Notification success or failure never changes monitoring, authorization, AI, or order state.
+- Startup always leaves `liveArmed=false`. Telegram startup/catch-up/cursor-recovery messages are permanently non-trading. Same-monitor reconnect may retain an existing in-memory arm only as suspended intent; it never reconstructs a revoked capability.
+- Every OKX mutation still crosses the durable `prepared`/`transmitting` journal boundary and the final synchronous transmission guard. Ambiguous outcomes are never retried, and cross-client negative evidence cannot clear an unresolved mutation.
+
+Read `docs/ARCHITECTURE.md` for the stable flows and `docs/DECISIONS.md` before changing any of these constraints.
 
 ## Current Problems
 
-There is no known P0 blocker for the accepted approximately 10 USDT, actively supervised, dedicated-sub-account scope.
+- Real Telegram latency/reconnect, ChatGPT quota refresh, saved-config restoration, and OKX private connectivity remain unverified against authenticated services.
+- No real dedicated-sub-account open/close lifecycle has been authorized or performed.
+- Native Windows toast visibility and click-to-restore have not been observed in either the installed NSIS build or final Portable ZIP. Unit/injected routing coverage is complete, but OS notification settings or identity can suppress display.
+- A cross-client ambiguous mutation can remain locked indefinitely. Repeated not-found, a timer, a credential change, or position state alone must not release it.
+- Published Windows application/installer artifacts are `NotSigned`; SmartScreen may warn. Publisher signing is explicitly deferred until a new user requirement and must not be approximated with self-signing or a license change solely for service eligibility.
+- macOS/Linux packages and native runtime-license profiles are not release-verified.
+- The product remains unsuitable for unattended operation: no automatic stop loss, take profit, maximum holding time, OS-login autostart, or exit-time close exists.
 
-- The real Telegram/proxy/ChatGPT path has not been retested for the `v0.1.9` automatic-resume or `v0.1.10` startup-restoration/notification changes. Low-latency receipt and repeated reconnect/resume are proven only with injected transports.
-- Startup orchestration, ChatGPT hint persistence, Telegram connection single-flight, manual ChatGPT takeover, service-failure isolation, and shutdown cancellation are verified with injected transports only; installed-package and authenticated private-service behavior remain unverified.
-- Dynamic quota refresh is proven with an injected Codex app-server transport only; no authenticated account was observed across multiple live cycles.
-- No real dedicated-sub-account end-to-end order/close test has been authorized or performed.
-- A cross-client unknown can remain locked indefinitely. Automatic absence release remains intentionally disabled; repeated not-found or position-effect evidence is not sufficient.
-- The published `v0.1.10` Windows artifacts have the custom icon but remain unsigned, so SmartScreen may warn. macOS/Linux package/runtime-license profiles, cold starts, native icon conversion, and tray lifecycle/fallback behavior are not release-verified.
-- Selective system notification routing is verified with injected callbacks only. Native visibility and click-to-restore behavior have not been observed in an installed NSIS build or the Portable ZIP; Windows notification settings or focus modes may suppress them.
-
-See `docs/KNOWN_ISSUES.md` for symptoms, exclusions, workarounds, and investigation directions. See `docs/TODO.md` for executable completion criteria.
+See `docs/KNOWN_ISSUES.md` for symptoms, excluded approaches, and workarounds. See `docs/TODO.md` for executable completion criteria.
 
 ## Verification State
 
-The combined selective-notification and startup-restoration behavior passed the complete repository gates after the `0.1.10` identity bump. The published Windows x64 artifacts also passed packaging, artifact inspection, and a no-config isolated cold start before publication. All service tests use mocks or injected transports; no check accessed a private service or placed an order. Published `v0.1.9` package and release facts remain immutable.
+The results below cover the `0.1.10` release and the 2026-08-28 handoff checks. The 2026-12-13 documentation update left the product source unchanged. No build or test suite was rerun for that update.
 
 | Verification | State |
 |---|---|
-| Startup restoration focused tests | Passed: `tests/unit/app-controller-startup.test.ts`, 15/15 tests; covers no/partial/all configuration, full Telegram/OKX completion gates, OKX verification failure, stale ChatGPT hint, error redaction, user takeover, Telegram single-flight/bounded cancellation, queued OKX and late ChatGPT shutdown isolation, monitoring, and permanent `liveArmed=false` |
-| Combined focused controller/Telegram/ChatGPT regression | Passed: 6 files, 114 tests |
-| `npm.cmd run check:dependencies` | Passed: 16 installed production packages satisfy the reviewed policy |
-| `npm.cmd run typecheck` | Passed for node and renderer TypeScript projects |
-| `npm.cmd test` | Passed: 15 files, 281 tests |
-| `npm.cmd run build` | Passed: dependency policy, typecheck, electron-vite, and compiled-output provenance checks |
-| Lint | Not configured; there is no lint script |
+| `npm.cmd run check:dependencies` | Passed again during handoff: 16 installed production packages satisfy the reviewed policy |
+| `npm.cmd run typecheck` | Passed again during handoff for node and renderer TypeScript projects |
+| Focused startup/notification/controller/Telegram/ChatGPT regression | Passed: 6 files, 114 tests |
+| `npm.cmd test` | Passed again during handoff: 15 files, 281 tests |
+| `npm.cmd run build` | Passed again during handoff: dependency policy, typecheck, electron-vite build, and compiled-output provenance |
+| Lint | Not configured; no lint script exists |
 | `npm audit --omit=dev` | Passed with process-local system CA: 0 known production vulnerabilities |
-| `npm.cmd run package:win` | Passed for Windows x64 after the initial Electron download timed out and was retried with process-local system CA and `127.0.0.1:7890` proxy variables; afterPack verified 16 packaged dependencies and runtime notices |
-| Notification artifact inspection | Passed: packaged `app.asar` contains all four selected notification titles and excludes the tested message/trade detail samples; delivery/click behavior was not invoked |
-| Windows artifact inspection | Passed: Portable ZIP contains exactly 103 files; package version is `0.1.10`; unpacked and ZIP `app.asar` hashes match at `1AFCDC408A999AD37D0A0D1257D93AF1A105D6C50E97C2E7462B02A1B9D9592A`; packaged project license and NOTICE match source; associated icons extracted from unpacked/ZIP applications and NSIS installer match at `C1C9E1C37E313CD027AFBC3071E591AFB2B9A1FB6919447CE0EC00762DC3103B` |
-| Isolated packaged cold start | Passed against the exact extraction of the final Portable ZIP with fresh repository-local ignored user data: `application_started` reported version `0.1.10`, live unarmed, zero unresolved mutations, and a healthy journal; `startup_connections_completed` reported zero configured/connected services, monitoring not started, and live unarmed. All four exact Portable processes were removed after the check |
-| `npm.cmd test -- tests/telegram-monitor.test.ts tests/unit/app-controller-okx-route.test.ts` | Passed: 2 files, 67 tests; includes repeated failed reconnect then success, direct auth-RPC network/fatal classification, catch-up-stage fatal authorization loss, readiness-backed connected status, errored-monitor replacement, retained-arm suspension/resume, stale-monitor isolation, and old/new recovery-token behavior |
-| Focused Telegram/coordinator checks | Passed: missed-push preview at the first five-second tick, AI start inside the injected ten-second window, permanent non-trading recovery, bounded timeouts, FIFO, and generation isolation |
-| Focused tray lifecycle checks | Passed: 9/9 tests rerun in this Thread, plus the prior packaged close/hide, process-retention, second-launch, and minimized-restore checks |
-| Focused ChatGPT quota checks | Passed: 25 total tests, including cadence, timeout/retry, single-flight, logout, close isolation, and recovery without auto-arm |
-| Focused system-notification checks | Passed: 4 files, 63 tests; covers received/analyzing/submitting selection, recovered receipt deduplication, neutral text, reconnect episode deduplication, setting suppression, ordinary-notice isolation, obsolete-monitor isolation, and sync/async delivery-failure isolation |
-| Native Windows toast/click smoke | Not verified: the published package was cold-started, but no synthetic lifecycle event was injected and no toast visibility or notification click was observed |
-| Windows signatures | Confirmed limitation on published `v0.1.10`: Setup/application `NotSigned`; the bundled OpenAI Codex executable has a valid upstream signature |
-| Explorer tray menu/explicit quit cleanup | Previously passed via Windows UI Automation on build 26200 against the exact published `v0.1.8` Portable extraction; tray behavior is unchanged, but this native UIA check was not rerun against published `v0.1.10` |
+| `npm.cmd run package:win` | Passed after the first Electron download timed out and the command was retried with process-local CA/proxy variables; afterPack verified 16 packaged dependencies and runtime notices |
+| Final Portable ZIP | Passed: 103 files, package version `0.1.10`, unpacked/ZIP ASAR SHA-256 `1AFCDC408A999AD37D0A0D1257D93AF1A105D6C50E97C2E7462B02A1B9D9592A`, source-matching license/NOTICE |
+| Windows icon/signature | Application, Portable application, and installer associated-icon hashes match; project application/installer are `NotSigned`; bundled upstream Codex executable signature was valid |
+| Exact-Portable isolated cold start | Passed with fresh ignored user data: version `0.1.10`, live unarmed, zero unresolved mutations, healthy journal, zero configured/connected services, monitoring not started, and no residual package processes |
+| GitHub Release | Passed: public, latest, non-draft/non-prerelease, exactly five assets, remote sizes/digests matching the table below |
+| Native Windows toast visibility/click | Not verified |
 | Real Telegram/ChatGPT/OKX private integration | Not verified |
 | Real order open/close | Not verified |
-| macOS/Linux package, cold start, and native tray lifecycle/fallback | Not verified |
+| macOS/Linux package and native lifecycle | Not verified |
 
-Published `v0.1.10` asset facts; GitHub remote digests and sizes match:
+Published `v0.1.10` asset facts:
 
 | Asset | Size | SHA-256 |
 |---|---:|---|
@@ -156,21 +108,22 @@ Published `v0.1.10` asset facts; GitHub remote digests and sizes match:
 
 ## Git Workspace State
 
-- Release commit `e542641b96f6df603ff4be0df48312b0243388e6` and annotated `v0.1.10` were atomically pushed before publication. This documentation-only checkpoint is intentionally the first commit after the release tag; Git remains authoritative for the checkpoint's own commit hash.
-- After this checkpoint push, local `main`, remote-tracking `origin/main`, and remote `refs/heads/main` are aligned; peeled `v0.1.10` intentionally remains one commit behind at the immutable release source.
-- Ignored `release-v0.1.10` contains the reviewed final release assets. The empty/incomplete first network-failed packaging directory and isolated inspection/cold-start directories remain ignored and were not uploaded. All package QA processes exited.
-- No unrelated tracked user change was altered, no prior release tag/asset was changed, no `v0.1.10` asset was changed after remote verification, and the locally excluded historical `CODEX_CONTEXT.md` was not treated as authoritative context.
+- This documentation-only checkpoint on `main` follows `ee88e81`, the release record for `v0.1.10`. The release tag still identifies the product source.
+- The handoff commit covers `docs/ARCHITECTURE.md`, `docs/CURRENT_STATE.md`, `docs/DECISIONS.md`, `docs/KNOWN_ISSUES.md`, and `docs/TODO.md`. No unrelated changes or new files were present at handoff.
+- Use `git status --short --branch` and `git log -2 --oneline --decorate` for current workspace and branch state.
 
 ## Next Recommended Action
 
-1. Keep the published `v0.1.10` tag and its five assets immutable; do not overwrite or append files to that release.
-2. Select the next explicit requirement from `docs/TODO.md` or a new user request. Private-service and real-order checks still require separate current-task authorization.
-3. Preserve recovered-message isolation, unknown-order non-retry, durable journal identity, and the final OKX transmission guard. Startup connection and monitoring must never reconstruct live authorization.
+1. Read `AGENTS.md`, `docs/INDEX.md`, and this file. Check Git status and inspect any staged or unstaged changes before editing.
+2. Recheck for an already running BWE application before any packaged/single-instance QA. Treat an existing non-repository process as user-owned and do not stop or inspect it merely to make a test convenient.
+3. There is no active implementation to resume. Continue only from a new explicit user requirement or an authorized item in `docs/TODO.md`.
+4. If the user requests the next real-service safety check, the most release-relevant task is an unarmed/no-order `v0.1.10` saved-config startup-restoration verification; it requires current-task permission to access the user's private services and must not place an order.
+5. Without private-service authorization, propose either the strict read-only history/fill primitives for the cross-client recovery-evidence project or a safe packaged-notification QA harness. Do not silently choose or implement either without a user request.
 
 ## New Thread Bootstrap
 
 1. Read `AGENTS.md`, then `docs/INDEX.md`, then `docs/CURRENT_STATE.md`.
-2. Run `git status --short --branch`; inspect staged/unstaged state before starting the next task.
-3. Treat published Windows x64 `v0.1.8`, `v0.1.9`, and `v0.1.10` plus their public assets as immutable. Never overwrite or append assets to those releases.
-4. `v0.1.10` passed dependency, typecheck, 6-file/114-test focused, 15-file/281-test full, build, audit, packaging, artifact, exact-Portable cold-start, remote-asset, and public-release checks. Do not repeat private-service checks without new authorization.
-5. The prior authorization for the `v0.1.10` commit, push, annotated tag, and GitHub Release is fulfilled. It does not carry forward to private-service access, real orders, unrelated changes, history rewriting, or modification of published releases.
+2. Run `git status --short --branch` and inspect any changes before editing.
+3. Before package QA, check for a running BWE instance and protect any user-owned processes.
+4. Treat `v0.1.8`, `v0.1.9`, and `v0.1.10` plus their public assets as immutable. The prior release/commit/push authorization is fulfilled and does not carry forward.
+5. No product task is active. Apply the user's next explicit requirement using the relevant `DECISIONS.md`, `TODO.md`, and `KNOWN_ISSUES.md` sections; never access private services or place an order without new explicit authorization.
